@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق قائمة المهام</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+
+<body>
+
+    <main class="container">
+        <h1>قائمة مهامي</h1>
+        <p class="subtitle">كن منظّمًا ومنتجًا</p>
+
+        <div class="add-row">
+            <input type="text" id="taskInput" placeholder="ما المهمة التي تريد إنجازها؟" autocomplete="off">
+            <button id="addBtn">إضافة</button>
+        </div>
+
+        <div class="options-row">
+            <label>الوسم:
+                <select id="taskTag">
+                    <option value="">بدون وسم</option>
+                    <option value="personal">شخصي</option>
+                    <option value="work">عمل</option>
+                    <option value="study">دراسة</option>
+                    <option value="urgent">مهم</option>
+                </select>
+            </label>
+            <label>تاريخ الاستحقاق:
+                <input type="date" id="taskDue">
+            </label>
+        </div>
+
+        <input type="search" id="searchInput" class="search-input" placeholder="🔍 ابحث في المهام..." autocomplete="off">
+
+        <div class="toolbar">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="active">النشطة</button>
+                <button class="filter-btn" data-filter="completed">المكتملة</button>
+            </div>
+            <button class="clear-btn" id="clearCompletedBtn">حذف المكتملة</button>
+        </div>
+
+        <ul class="task-list" id="taskList"></ul>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">☑</div>
+            <p>لا توجد مهام بعد. أضف مهمة من الأعلى!</p>
+        </div>
+
+        <p class="no-results" id="noResults">لا توجد مهام مطابقة</p>
+        <p class="counter">المهام المتبقية: <span id="activeCount">0</span></p>
+    </main>
+
+    <div class="undo-toast" id="undoToast" role="status">
+        <span id="undoMessage"></span>
+        <button id="undoBtn">تراجع</button>
+    </div>
+
+    <footer>جامعة الأقصى — كلية الإدارة — تصميم وإدارة مواقع الإنترنت 1</footer>
+
+    <script src="script.js"></script>
+
+
+    
+</body>
+</html>
